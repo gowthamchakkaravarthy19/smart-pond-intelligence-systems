@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from 'react'
 import './App.css'
-
+import Pond3D from './Pond3D'
 function App() {
   const [activeTab, setActiveTab] = useState('Overview')
   const [sensorData, setSensorData] = useState(null) 
@@ -13,7 +13,7 @@ function App() {
     'Alerts'
   ];
   useEffect(() => {
-  fetch('http://10.39.56.70:5000/api/sensors')
+  fetch('http://localhost:5000/api/sensors')
     .then(response => response.json())
     .then(data => setSensorData(data))
     .catch(error => console.log('API Error:', error))
@@ -150,7 +150,7 @@ function App() {
     <p className="description">
       Virtual representation of the Smart Pond System
     </p>
-
+    <Pond3D />
     <div className="cards">
       <div className="card">
         <h3>🌡️ Temperature Simulation</h3>
